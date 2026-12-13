@@ -34,7 +34,8 @@ out() { echo "${1}" >>"${GITHUB_OUTPUT:-/dev/null}"; }
 # the pin is copied from the upstream's release claim, never computed from a
 # download. A missing sidecar means the upstream release contract broke; fail
 # loudly rather than enshrining whatever bytes we fetched.
-fetch_sha() {
+fetch_sha()
+{
   local sha
   sha="$(gh release download "${latest_tag}" --repo "${REPO}" --pattern "${1}.sha256" --output - | awk '{print $1}')" || sha=""
   if [[ ! "${sha}" =~ ^[0-9a-f]{64}$ ]]
@@ -57,7 +58,12 @@ then
   exit 0
 fi
 
+# fetch_sha fails by an explicit `return 1`, which fails the assignment and so
+# stops the script; its one other command is guarded. SC2311's lost set -e
+# changes nothing here, and inherit_errexit would break macOS's bash 3.2.
+# shellcheck disable=SC2311
 sha_darwin_arm="$(fetch_sha "${DARWIN_ASSET}")"
+# shellcheck disable=SC2311
 sha_linux_x86="$(fetch_sha "${LINUX_ASSET}")"
 
 # Rewrite the version in both release URLs, any explicit `version "…"` line,

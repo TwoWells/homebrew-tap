@@ -31,8 +31,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Asset names default to the tap convention (<name>-<target>.tar.gz);
-        # a project with other asset names sets darwin_asset and linux_asset.
+        # Asset names default to the tap convention (<name>-<target>.tar.gz).
+        # A project with other asset names adds darwin_asset/linux_asset keys
+        # here and passes them on as bump.sh's optional third and fourth args.
         include:
           - formula: themis
             repo: TwoWells/Themis
@@ -49,7 +50,6 @@ jobs:
           GH_TOKEN: ${{ secrets.TAP_BUMP_TOKEN }}
         run: >-
           ./scripts/bump.sh "${{ matrix.formula }}" "${{ matrix.repo }}"
-          "${{ matrix.darwin_asset }}" "${{ matrix.linux_asset }}"
 
       - name: Open auto-merge PR
         if: steps.bump.outputs.BUMPED == 'true'
