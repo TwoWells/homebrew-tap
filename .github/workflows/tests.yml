@@ -48,7 +48,7 @@ jobs:
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: |
-          for f in themis lattice catenary; do
+          for f in themis lattice; do
             brew install --verbose "twowells/tap/$f"
             brew audit --formula "twowells/tap/$f" --online --git --skip-style
             brew linkage --test "twowells/tap/$f"

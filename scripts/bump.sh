@@ -8,12 +8,11 @@ set -euo pipefail
 # Usage: bump.sh <formula-name> <owner/repo> [<darwin-asset> <linux-asset>]
 #   e.g. bump.sh themis TwoWells/Themis
 #        bump.sh lattice TwoWells/Lattice
-#        bump.sh catenary TwoWells/Catenary catenary-macos-arm64 catenary-linux-amd64
 #
 # The asset names default to the tap convention — prebuilt
 # <name>-<target>.tar.gz release assets for aarch64-apple-darwin and
-# x86_64-unknown-linux-gnu. Catenary ships bare per-platform binaries instead,
-# so it passes its basenames explicitly.
+# x86_64-unknown-linux-gnu. A project that names its assets otherwise passes
+# their basenames explicitly.
 #
 # The version must be embedded in the release-download URLs — brew scans it
 # from the /releases/download/vX.Y.Z/ path segment, so no formula pins an

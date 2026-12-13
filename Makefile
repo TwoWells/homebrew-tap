@@ -35,4 +35,3 @@ test: ## Run the formula's test block (install first)
 bump: ## Detect the latest upstream releases and update the formulae in place
 	./scripts/bump.sh themis TwoWells/Themis
 	./scripts/bump.sh lattice TwoWells/Lattice
-	./scripts/bump.sh catenary TwoWells/Catenary catenary-macos-arm64 catenary-linux-amd64
