@@ -1,8 +1,8 @@
 # Contributing to the TwoWells tap
 
 This tap is the **canonical home** for the TwoWells Homebrew formulas (themis,
-lattice, catenary). There are no copies in the upstream repos to keep in sync —
-edit them here.
+lattice). There are no copies in the upstream repos to keep in sync — edit
+them here.
 
 ## How updates work
 
@@ -58,7 +58,7 @@ required:
    per platform named `<name>-<rust-triple>.tar.gz` (binary at the archive
    root) plus a `sha256sum`-format `<asset>.sha256` sidecar each, on a
    `vX.Y.Z` tag. Follow that convention and everything below works unmodified;
-   deviate (like catenary's bare binaries) and every step needs overrides.
+   deviate and every step needs overrides.
 2. **Formula.** Copy `Formula/lattice.rb` as the template (it has the
    four-combo platform matrix and the install guard) and adjust
    name/description/homepage/URLs.

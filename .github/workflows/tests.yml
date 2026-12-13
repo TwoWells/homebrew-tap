@@ -27,7 +27,7 @@ jobs:
       matrix:
         # Linux x86_64 + Apple Silicon macOS — the two prebuilt targets. Both
         # are free, standard GitHub-hosted runners for this public repo.
-        os: [ubuntu-latest, macos-14]
+        os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - name: Set up Homebrew
@@ -48,7 +48,7 @@ jobs:
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: |
-          for f in themis lattice catenary; do
+          for f in themis lattice; do
             brew install --verbose "twowells/tap/$f"
             brew audit --formula "twowells/tap/$f" --online --git --skip-style
             brew linkage --test "twowells/tap/$f"

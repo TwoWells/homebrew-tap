@@ -5,16 +5,12 @@ Homebrew formulae for TwoWells tools:
 - **[Themis](https://github.com/TwoWells/Themis)** — a theme orchestrator CLI for Linux and macOS.
 - **[Lattice](https://github.com/TwoWells/Lattice)** — a markdown predicate linter and backlink
   reconciler, shipped as an LSP server.
-- **[Catenary](https://github.com/TwoWells/Catenary)** — LSP-powered code intelligence for AI
-  coding agents. _Upstream archived October 2026; the formula is frozen at 2.1.2 and is not
-  maintained._
 
 ## Install
 
 ```sh
 brew install twowells/tap/themis
 brew install twowells/tap/lattice
-brew install twowells/tap/catenary
 ```
 
 Each formula installs the prebuilt binary (Themis also ships bash/zsh/fish shell completions).
